@@ -89,10 +89,16 @@ main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1f
 @media (max-aspect-ratio:1/1){
   :root{--yuz:min(88vw,56svh)}
   .sahne{padding:max(2svh,14px) 20px max(8px,env(safe-area-inset-bottom))}
-  .logo{width:calc(100vw - var(--yuz)*.6 - 5.5vw)}
-  main{padding:calc(var(--yuz)*.92 - 100vw*.33) 0 11svh}
+  /* Logo iki kulağın arasında: kulağın ortası portre yüksekliğinin %44,2'sinde */
+  .logo{position:absolute;left:50%;top:calc(var(--yuz)*.442);transform:translate(-50%,-50%);width:calc(100vw - var(--yuz)*.62 - 5.5vw)}
+  main{grid-row:2;padding:calc(var(--yuz)*.575 + 21.4vw) 0 11svh}
+  .yasal{grid-row:3}
   #durum{font-size:clamp(20px,min(6.2vw,3.4svh),44px)}
-  .sayac{width:calc(100% + 12px);padding:clamp(12px,1.9svh,26px) 6px clamp(12px,1.7svh,24px);font-size:clamp(13px,1.9svh,22px)}
+  /* Telefonda çerçeve yok: dakikayı sayan bej çizgi sayacın altında soldan sağa dolar, sonra soldan boşalır */
+  .sayac{width:calc(100% + 12px);padding:clamp(12px,1.9svh,26px) 6px clamp(16px,2.4svh,32px);font-size:clamp(13px,1.9svh,22px);
+    background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .sayac::after{content:"";position:absolute;left:5%;right:5%;bottom:0;height:2px;border-radius:2px;background:var(--bej);opacity:.26}
+  .sayac path{stroke-dasharray:60 60}
   .sayac b{font-size:min(14.4vw,9svh)}
   .sayac>span+span::before{top:26%;height:28%}
   .gunler{font-size:min(4.2vw,2.2svh)}
@@ -140,7 +146,8 @@ const TOPLAM_GUN = 10;
   const kutu = document.getElementById('gunler');
   kutu.innerHTML = '<svg viewBox="0 0 78 54"><path d="M0 54 35 0h42.500L25.500 54z"/></svg>'.repeat(TOPLAM_GUN);
   const sayac = document.getElementById('sayac'), cizgi = document.getElementById('dakika');
-  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)'), dikey = matchMedia('(max-aspect-ratio:1/1)');
+  let ilk; // telefondaki çizginin kesintisiz akması için başlangıç dakikası
   // Değişen rakam aşağı kayar, yenisi üstten gelir; değişmeyen yerinde durur
   function koy(k, sayi) {
     [...String(sayi).padStart(2, '0')].forEach((r, n) => {
@@ -154,8 +161,10 @@ const TOPLAM_GUN = 10;
       eski.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(105%)', opacity: 0 }], ayar).onfinish = () => eski.remove();
     });
   }
-  function cerceve() { // çizgi üst ortadan başlar, saat yönünde döner
-    const w = sayac.clientWidth, h = sayac.clientHeight, c = Math.min(parseFloat(getComputedStyle(sayac).borderTopLeftRadius), h / 2) - 1;
+  function cerceve() { // çizgi üst ortadan başlar, saat yönünde döner; telefonda sayacın altında düz çizgidir
+    const w = sayac.clientWidth, h = sayac.clientHeight;
+    if (dikey.matches) { if (w) cizgi.setAttribute('d', `M${w * .05 + 1} ${h - 1}H${w * .95 - 1}`); return; }
+    const c = Math.min(parseFloat(getComputedStyle(sayac).borderTopLeftRadius), h / 2) - 1;
     if (w) cizgi.setAttribute('d', `M${w / 2} 1H${w - 1 - c}a${c} ${c} 0 0 1 ${c} ${c}V${h - 1 - c}a${c} ${c} 0 0 1 ${-c} ${c}H${1 + c}a${c} ${c} 0 0 1 ${-c} ${-c}V${1 + c}a${c} ${c} 0 0 1 ${c} ${-c}z`);
   }
   new ResizeObserver(cerceve).observe(sayac);
@@ -163,7 +172,8 @@ const TOPLAM_GUN = 10;
     const kalan = Math.max(0, ACILIS - Date.now()), sn = Math.ceil(kalan / 1000);
     const g = Math.floor(sn / 86400), s = Math.floor(sn / 3600) % 24, d = Math.floor(sn / 60) % 60;
     koy('g', g); koy('s', s); koy('d', d); koy('n', sn % 60);
-    cizgi.style.strokeDashoffset = 60 - (sn % 60 || 60);
+    ilk ??= Math.floor(sn / 120) * 120;
+    cizgi.style.strokeDashoffset = dikey.matches ? sn - ilk : 60 - (sn % 60 || 60);
     const okunan = `${g} gün ${s} saat ${d} dakika`;
     if (sayac.getAttribute('aria-label') !== okunan) sayac.setAttribute('aria-label', okunan);
     const kalanGun = Math.ceil(kalan / 864e5);

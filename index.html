@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAZÉLORA</title>
+<meta name="description" content="Tüm Türkiye için aynı anda, çok yakında…">
+<!-- Taslak: yayına alınırken bu satır kaldırılır -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e6e7ea">
+<!-- Bağlantı önizlemesi (WhatsApp vb.): alan adı alınınca adresler değişir -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="HAZÉLORA">
+<meta property="og:description" content="Tüm Türkiye için aynı anda, çok yakında…">
+<meta property="og:url" content="https://swindlerwest.github.io/hazelora-demo/">
+<meta property="og:image" content="https://swindlerwest.github.io/hazelora-demo/gorseller/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 25 19 7h9L13 25z' fill='%23b8aa8f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400&display=swap">
+<style>
+:root{
+  --inci:#e6e7ea;   /* zemin */
+  --siyah:#0a0a0b;  /* LORA ve yazı */
+  --bej:#b8aa8f;    /* HAZÉ ve kalan günler */
+  /* Portre yüksekliği. Yarım yüz, kulağı dahil bunun %31'i kadar yer tutar. */
+  --yuz:min(100svh,62vw);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  background:var(--inci);color:var(--siyah);overflow:hidden;
+  font:400 17px/1.3 "Albert Sans","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+#yuzey,#duz{position:fixed;inset:0;width:100%;height:100%;display:block}
+#yuzey{touch-action:none}
+#duz{pointer-events:none}
+.gl #duz{display:none}
+
+.yuz{
+  position:fixed;top:0;height:var(--yuz);width:auto;aspect-ratio:545/1358;pointer-events:none;user-select:none;
+  -webkit-mask-image:linear-gradient(#000 74%,transparent 92%);mask-image:linear-gradient(#000 74%,transparent 92%);
+}
+.sarisin{left:0}
+.esmer{right:0}
+
+.sahne{
+  position:fixed;inset:0;pointer-events:none;text-align:center;
+  display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);justify-items:center;
+  padding:max(4.5svh,16px) calc(var(--yuz)*.315 + 1.5vw) max(1.6svh,8px,env(safe-area-inset-bottom));
+}
+.logo{width:min(100%,70svh,46vw);aspect-ratio:1086/625}
+.logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+#durum{font-size:clamp(19px,min(2.3vw,4.3svh),46px);line-height:1.25}
+#durum span{display:inline-block}
+.sayac{
+  display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,52vw);margin-top:clamp(6px,1.6svh,18px);
+  font-size:clamp(14px,min(1.25vw,2.3svh),22px);
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.sayac b{display:block;font-weight:300;font-size:clamp(52px,min(8.4vw,16svh),180px);line-height:.95;letter-spacing:-.035em;margin-bottom:.06em}
+.gunler{display:flex;gap:.5em;font-size:clamp(12px,2.6svh,24px);height:1em;margin-top:clamp(12px,3.6svh,40px)}
+.gunler svg{height:100%;width:auto;overflow:visible}
+.gunler path{fill:var(--bej);transition:opacity .8s}
+.gunler .gecti path{opacity:.28}
+
+.yasal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1.5em;font-size:clamp(12px,1.7svh,14px);color:#47434a}
+.yasal a{color:inherit;text-decoration:none;padding:.55em 0;pointer-events:auto}
+.yasal a:hover,.yasal a:focus-visible{color:var(--siyah);text-decoration:underline;text-underline-offset:.3em}
+
+@media (max-aspect-ratio:1/1){
+  :root{--yuz:min(88vw,56svh)}
+  .sahne{padding:max(2svh,14px) 20px max(8px,env(safe-area-inset-bottom))}
+  .logo{width:calc(100vw - var(--yuz)*.6 - 5.5vw)}
+  main{padding:calc(var(--yuz)*.92 - 100vw*.33) 0 12svh}
+  #durum{font-size:clamp(20px,min(6.2vw,3.4svh),44px)}
+  .sayac{width:100%;font-size:clamp(13px,2svh,22px)}
+  .sayac b{font-size:min(15.4vw,9.4svh)}
+  .gunler{font-size:min(4.2vw,2.2svh)}
+  .yasal{column-gap:1.3em}
+}
+@media (prefers-reduced-motion:reduce){.gunler path{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="yuzey" aria-hidden="true"></canvas>
+<canvas id="duz" aria-hidden="true"></canvas>
+
+<img class="yuz sarisin" src="gorseller/manken-sarisin.webp" srcset="gorseller/manken-sarisin.webp 545w, gorseller/manken-sarisin-buyuk.webp 818w" sizes="(max-aspect-ratio:1/1) 36vw, min(41vh, 25vw)" width="545" height="1358" alt="" draggable="false">
+<img class="yuz esmer" src="gorseller/manken-esmer.webp" srcset="gorseller/manken-esmer.webp 545w, gorseller/manken-esmer-buyuk.webp 818w" sizes="(max-aspect-ratio:1/1) 36vw, min(41vh, 25vw)" width="545" height="1358" alt="" draggable="false">
+
+<div class="sahne">
+  <h1 class="logo" id="logo"><span>HAZÉLORA</span></h1>
+  <main>
+    <p id="durum"><span>Tüm Türkiye için aynı anda,</span> <span>çok yakında…</span></p>
+    <p class="sayac" id="sayac" role="timer">
+      <span><b data-b="g">10</b>gün</span>
+      <span><b data-b="s">00</b>saat</span>
+      <span><b data-b="d">00</b>dakika</span>
+      <span><b data-b="n">00</b>saniye</span>
+    </p>
+    <div class="gunler" id="gunler" aria-hidden="true"></div>
+  </main>
+  <footer class="yasal">
+    <a href="yasal.html#kvkk">KVKK Aydınlatma Metni</a>
+    <a href="yasal.html#cerez">Çerez Politikası</a>
+    <a href="yasal.html#kosullar">Kullanım Koşulları</a>
+    <a href="yasal.html#iletisim">İletişim</a>
+    <span>Bu sitede çerez kullanılmaz.</span>
+  </footer>
+</div>
+
+<script>
+/* ---- Tek ayar: açılış anı (Türkiye saati). Herkes aynı süreyi görür. ---- */
+const ACILIS = new Date('2027-01-05T20:00:00+03:00');
+const TOPLAM_GUN = 10;
+
+/* ---- Geri sayım ---- */
+(() => {
+  const kutu = document.getElementById('gunler');
+  kutu.innerHTML = '<svg viewBox="0 0 78 54"><path d="M0 54 35 0h42.500L25.500 54z"/></svg>'.repeat(TOPLAM_GUN);
+  const b = k => document.querySelector(`[data-b="${k}"]`), iki = n => String(n).padStart(2, '0');
+  let saat;
+  function yaz() {
+    const kalan = Math.max(0, ACILIS - Date.now()), sn = Math.floor(kalan / 1000);
+    b('g').textContent = Math.floor(sn / 86400);
+    b('s').textContent = iki(Math.floor(sn / 3600) % 24);
+    b('d').textContent = iki(Math.floor(sn / 60) % 60);
+    b('n').textContent = iki(sn % 60);
+    const kalanGun = Math.ceil(kalan / 864e5);
+    [...kutu.children].forEach((e, i) => e.classList.toggle('gecti', i < TOPLAM_GUN - kalanGun));
+    if (!kalan) {
+      clearInterval(saat);
+      document.getElementById('durum').textContent = 'Tüm Türkiye için aynı anda, şimdi.';
+      document.getElementById('sayac').hidden = true;
+      document.getElementById('sayac').style.display = 'none';
+      dispatchEvent(new Event('resize')); // sayaç kalkınca logo yeni yerine çizilir
+    }
+  }
+  saat = setInterval(yaz, 1000); yaz();
+})();
+
+/* ---- Logo: uretim/logo.json ile aynı çizim ---- */
+const LOGO = {
+  bej: 'M173 337H192V444H384V337H403V583H384V461H192V583H173ZM441 583L577.6 330L720 583H699L578 366L463.5 583ZM744 337H965V345L779.5 566H973V583H746V577.5L934 353H744ZM1036 337H1232V353H1054V444H1215V461H1054V566H1237V583H1036ZM1105 322L1140 268H1182.5L1130.5 322Z',
+  siyah: 'M172 635H192.500V863.500H366.500V883H172ZM533.500 629A149.500 131.500 0 1 1 533.500 892A149.500 131.500 0 1 1 533.500 629ZM533.500 645.500A129 115 0 1 0 533.500 875.500A129 115 0 1 0 533.500 645.500ZM743.500 636H868C925 636 958 664 958 709C958 751 929 779 882 782L957 883H933.500L859.500 784H763.500V883H743.500ZM763.500 653V766H868C912 766 937.500 744 937.500 709C937.500 674 912 653 867 653ZM986 883L1120 630.500L1257 883H1236L1120 669L1008 883Z'
+};
+const logoKutu = document.getElementById('logo');
+function adCiz(ctx, W, H, renkSiyah, renkBej) {
+  ctx.clearRect(0, 0, W, H);
+  const k = logoKutu.getBoundingClientRect(), o = W / innerWidth, s = k.width / 1086 * o;
+  ctx.setTransform(s, 0, 0, s, k.left * o - 172 * s, k.top * o - 268 * s);
+  ctx.fillStyle = renkSiyah; ctx.fill(new Path2D(LOGO.siyah));
+  ctx.fillStyle = renkBej; ctx.fill(new Path2D(LOGO.bej));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/* ---- Yedek görünüm: WebGL yoksa düz yazı ---- */
+const duz = document.getElementById('duz');
+function duzCiz() {
+  const o = Math.min(devicePixelRatio || 1, 2);
+  duz.width = innerWidth * o; duz.height = innerHeight * o;
+  adCiz(duz.getContext('2d'), duz.width, duz.height, '#0a0a0b', '#b8aa8f');
+}
+
+/* ---- Dokunulan yüzey ---- */
+(() => {
+  const cv = document.getElementById('yuzey');
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) {
+    duzCiz(); addEventListener('resize', duzCiz); return;
+  }
+  // Hassas doku varsa kullan; yoksa yuvarlama basamaklarını ince gürültü gizler
+  const hassas = !!(gl.getExtension('EXT_color_buffer_float') && gl.getExtension('OES_texture_float_linear'));
+  const VS = `#version 300 es
+  out vec2 u; void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); u=p; gl_Position=vec4(p*2.-1.,0,1);} `;
+  const BAS = `#version 300 es
+  precision highp float; in vec2 u; out vec4 o;`;
+  const prog = fs => {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, BAS + fs]]) {
+      const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h);
+      if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h));
+      gl.attachShader(p, h);
+    }
+    gl.linkProgram(p);
+    const yer = {};
+    return { p, y: n => yer[n] ??= gl.getUniformLocation(p, n) };
+  };
+  // İz, hareket boyunca biriken yumuşak basınçtır: r = çukur, g = kabaran kenar, b = ince çizgiler.
+  // Parçalar üst üste yazılmaz, toplanır; bu yüzden dönüş ve kesişmelerde kırık çizgi oluşmaz.
+  const IZ = prog(`uniform sampler2D t; uniform vec2 a,b,px; uniform float r,g,dt,oran,gur;
+  void main(){
+    vec3 h=texture(t,u).rgb;
+    vec3 c=(texture(t,u+vec2(px.x,0)).rgb+texture(t,u-vec2(px.x,0)).rgb+texture(t,u+vec2(0,px.y)).rgb+texture(t,u-vec2(0,px.y)).rgb)*.25;
+    h=mix(h,c,min(dt*3.,.5)); h*=exp(-dt*vec3(.4,.4,.52));
+    if(g>0.){
+      vec2 s=vec2(oran,1.),p=(u-a)*s/r,d=(b-a)*s/r; float L=length(d);
+      if(L>1e-5){
+        vec2 e=d/L; float x=dot(p,e),y=dot(p,vec2(-e.y,e.x));
+        vec2 en=vec2(.75,1.45);
+        vec2 ek=exp(-y*y/(en*en))*.5*(tanh(clamp((L-x)*1.2/en,-9.,9.))+tanh(clamp(x*1.2/en,-9.,9.)));
+        h.rg+=ek*max(1.-h.rg/3.,0.);
+        h.b=h.b*exp(-2.2*ek.x)+ek.x*(sin(y*13.)+.55*sin(y*29.+1.));
+      }
+    }
+    h+=(fract(sin(dot(gl_FragCoord.xy+a*917.,vec2(12.9898,78.233)))*43758.5453)-.5)*gur*h;
+    o=vec4(h,1);
+  }`);
+  const BULAN = prog(`uniform sampler2D t; uniform vec2 y;
+  void main(){ vec4 s=vec4(0); float W=0.; for(int i=-8;i<=8;i++){ float w=exp(-float(i*i)/24.); s+=texture(t,u+y*float(i)/3.)*w; W+=w; } o=s/W; }`);
+  /* Mankenlerin dış hattı (y,x çiftleri; portre 1358 birim yüksek). İz tam bu çizgide biter, tenin üstüne ve soluklaşan boyna geçmez. */
+  const HAT = [
+    [0,268,18,284,37,294,43,300,73,320,77,322,78,320,87,328,93,328,106,336,130,348,142,352,152,354,156,356,162,358,172,362,189,366,194,366,198,368,203,368,210,372,220,372,223,374,230,374,233,376,240,376,255,380,273,382,293,386,297,386,344,386,348,384,350,386,380,384,388,382,392,384,401,382,414,382,431,378,439,380,443,378,449,378,454,378,455,392,456,398,461,406,469,410,482,412,509,414,543,410,561,406,566,406,574,402,610,398,614,396,619,396,651,388,697,368,704,366,717,358,728,350,736,342,744,330,747,322,748,318,749,302,751,302,763,300,767,298,768,300,778,298,790,296,810,294,815,292,823,290,825,292,830,290,841,288,877,280,880,278,890,276,912,268,937,256,966,238,984,226,997,214,1010,212,1026,212,1027,212,1037,212,1038,212,1046,212,1047,212,1048,212,1049,212,1064,212,1071,214,1078,214,1113,222,1143,234,1162,246,1176,256,1179,258,1201,276,1202,278,1203,278,1204,280,1213,288,1236,316,1239,322,1245,328,1255,344,1358,344],
+    [0,262,2,264,6,270,13,276,18,284,23,290,24,288,27,292,28,296,29,296,30,298,31,296,33,300,35,300,43,308,47,310,55,318,57,318,62,324,64,326,65,324,67,328,72,328,81,336,85,336,93,344,95,344,97,344,102,346,111,354,125,364,132,366,140,372,143,372,163,382,164,380,167,382,172,386,181,386,189,390,193,390,206,396,210,396,213,398,219,398,227,402,238,406,263,406,280,410,306,410,307,408,314,410,320,408,323,410,326,410,331,410,338,408,353,408,354,408,363,408,371,410,377,408,380,410,383,408,395,408,396,406,402,408,406,406,424,406,432,404,435,404,441,402,445,404,452,402,457,398,462,398,463,412,471,422,478,426,499,426,500,428,522,428,546,422,557,418,569,414,577,412,583,410,585,410,588,410,589,410,612,410,620,408,628,404,639,402,647,398,664,394,669,392,680,388,689,384,697,382,708,378,718,372,728,362,735,352,737,346,739,340,740,314,742,312,762,310,770,306,777,306,781,304,790,304,794,302,796,304,812,300,813,300,815,298,817,300,820,298,830,298,842,296,845,294,855,292,857,290,860,292,864,290,871,288,874,286,895,280,908,274,913,274,915,272,929,266,932,262,945,256,949,252,952,250,957,246,959,246,969,236,973,234,982,234,983,234,986,232,998,232,999,232,1022,232,1023,232,1024,232,1040,234,1041,232,1047,234,1067,236,1088,240,1094,240,1099,242,1101,244,1105,244,1108,246,1112,246,1115,248,1119,248,1123,250,1132,254,1144,262,1148,262,1151,266,1154,266,1155,268,1168,276,1192,300,1193,300,1203,312,1204,312,1208,318,1212,322,1214,326,1224,338,1226,342,1227,344,1236,358,1238,362,1244,372,1245,376,1255,394,1358,394]
+  ];
+  const yuzler = [...document.querySelectorAll('.yuz')];
+  let yuzH = 0;
+  function mankende([x, y]) { // ekran noktası, piksel
+    const Y = y / yuzH * 1358, sag = x > innerWidth / 2, h = HAT[+sag];
+    if (!yuzH || Y > 1290) return false;
+    let i = 0; while (h[i + 2] < Y) i += 2;
+    const g = h[i + 1] + (h[i + 3] - h[i + 1]) * Math.max(0, Y - h[i]) / (h[i + 2] - h[i]);
+    return (sag ? innerWidth - x : x) / yuzH * 1358 < g;
+  }
+  function izEkle(a, b) { // mankenin üstünde iz yok; sınırı geçerken uç, tenin altında kalacak kadar uzatılır
+    const A = mankende(a), B = mankende(b), L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (A && B || L < .01) return;
+    const u = yaricap() * 1.6 / L, dx = (b[0] - a[0]) * u, dy = (b[1] - a[1]) * u;
+    kuyruk.push([oranla(A ? [b[0] - dx, b[1] - dy] : a), oranla(B ? [a[0] + dx, a[1] + dy] : b)]);
+  }
+  function yuzCiz(ctx, W) { // dokunun mavi kanalı: mankenlerin alanı
+    const o = W / innerWidth, k = yuzH * o / 1358;
+    yuzH && HAT.forEach((h, n) => {
+      ctx.setTransform(n ? -k : k, 0, 0, k, n ? W : 0, 0);
+      const d = ctx.createLinearGradient(0, 1240, 0, 1350); d.addColorStop(0, '#00f'); d.addColorStop(1, '#000');
+      ctx.fillStyle = d; ctx.beginPath(); ctx.moveTo(-9, 0);
+      for (let i = 0; i < h.length; i += 2) ctx.lineTo(h[i + 1], h[i]);
+      ctx.lineTo(-9, 1358); ctx.fill();
+    });
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  const ISIK = prog(`uniform sampler2D iz,ad,adb; uniform vec2 boy; uniform float olcek,guc;
+  float dalga(vec2 p){ return sin(p.x*1.7+p.y*2.3+.6)*.5+sin(p.x*-1.1+p.y*3.1+2.)*.3+sin(p.x*3.3+p.y*.7+4.)*.2; }
+  float iziOku(vec2 v){
+    vec3 s=texture(iz,v).rgb; float cukur=1.-exp(-3.*s.r);
+    return 1.5*(1.-exp(-1.3*s.g))-2.2*cukur+.17*s.b*cukur;
+  }
+  float H(vec2 v,float serbest){
+    vec2 n=texture(adb,v).rg;
+    return iziOku(v)*serbest*guc*olcek + dalga(v*vec2(boy.x/boy.y,1.))*26.*olcek - (n.r+n.g)*2.2*olcek;
+  }
+  float zar(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+  void main(){
+    vec2 e=1.5/boy;
+    vec3 m3=texture(ad,u).rgb; float serbest=1.-m3.b; // mankenin alanında iz yok
+    vec3 n=normalize(vec3(H(u-vec2(e.x,0),serbest)-H(u+vec2(e.x,0),serbest),H(u-vec2(0,e.y),serbest)-H(u+vec2(0,e.y),serbest),3.));
+    vec3 l=normalize(vec3(-.55,.62,.75));
+    float d=dot(n,l)/l.z;
+    float parlak=pow(max(dot(n,normalize(l+vec3(0,0,1))),0.),46.);
+    float iz0=iziOku(u)*serbest;
+    float ton=.5+(d-1.)*.62+min(iz0,0.)*.07;
+    vec3 golge=vec3(.545,.515,.565), orta=vec3(.902,.906,.918), acik=vec3(.995,.995,.99);
+    vec3 c=ton<.5?mix(golge,orta,smoothstep(-.35,.5,ton)):mix(orta,acik,smoothstep(.5,.95,ton));
+    c+=parlak*.05;
+    vec2 m=m3.rg;
+    float t=clamp(.94+(d-1.)*.35,.6,1.1);
+    c=mix(c,vec3(.040,.040,.043)/t,m.r*.97);
+    c=mix(c,vec3(.700,.643,.535)*t*1.03,m.g*.98);
+    o=vec4(c+(zar(gl_FragCoord.xy)-.5)/200.,1);
+  }`);
+
+  gl.bindVertexArray(gl.createVertexArray());
+  const doku = (w, h, ic = gl.RGBA16F, tip = gl.HALF_FLOAT, kaynak = null) => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    if (kaynak) gl.texImage2D(gl.TEXTURE_2D, 0, ic, gl.RGBA, tip, kaynak);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, ic, w, h, 0, gl.RGBA, tip, null);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  };
+  const hedef = (w, h, tam) => {
+    const t = tam ? doku(w, h, gl.RGBA32F, gl.FLOAT) : doku(w, h), f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    return { t, f, w, h };
+  };
+  const bagla = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); };
+  const ciz = h => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, h ? h.f : null);
+    gl.viewport(0, 0, h ? h.w : cv.width, h ? h.h : cv.height);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  let A, B, ad, adb, kirli = [], harfler = [], olcek = 1;
+  function kur() {
+    kirli.forEach(x => { gl.deleteTexture(x.t || x); if (x.f) gl.deleteFramebuffer(x.f); });
+    olcek = Math.min(devicePixelRatio || 1, 2);
+    const W = cv.width = Math.round(innerWidth * olcek), H = cv.height = Math.round(innerHeight * olcek);
+    const s = Math.min(1, 900 / Math.max(W, H)), w = Math.round(W * s), h = Math.round(H * s);
+    A = hedef(w, h, hassas); B = hedef(w, h, hassas);
+    kirli = [A, B]; yazi();
+  }
+  function yazi() { // logo dokusu: yazı tipi gelip yerleşim kayınca izleri silmeden yenilenir
+    const W = cv.width, H = cv.height;
+    harfler.forEach(x => { gl.deleteTexture(x.t || x); if (x.f) gl.deleteFramebuffer(x.f); });
+    const g = document.createElement('canvas'); g.width = W; g.height = H;
+    const g2 = g.getContext('2d', { willReadFrequently: true, alpha: false });
+    yuzH = yuzler[0].getBoundingClientRect().height;
+    adCiz(g2, W, H, '#f00', '#0f0');
+    yuzCiz(g2, W);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    ad = doku(W, H, gl.RGBA8, gl.UNSIGNED_BYTE, g);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    const ara = hedef(W, H); adb = hedef(W, H);
+    gl.useProgram(BULAN.p); gl.uniform1i(BULAN.y('t'), 0);
+    bagla(0, ad); gl.uniform2f(BULAN.y('y'), olcek * 1.2 / W, 0); ciz(ara);
+    bagla(0, ara.t); gl.uniform2f(BULAN.y('y'), 0, olcek * 1.2 / H); ciz(adb);
+    harfler = [ad, ara, adb];
+  }
+
+  let kuyruk = [], son = null, dokundu = false, uyanik = 0;
+  const kos = () => { uyanik = performance.now() + 13000; if (!calisiyor) { calisiyor = true; once = performance.now(); requestAnimationFrame(kare); } };
+  // İz, parmağı hafif gecikmeyle izler; böylece hızlı harekette de kıvrımlar yumuşak kalır
+  let uc = null;
+  const nokta = e => [e.clientX, e.clientY];
+  addEventListener('pointermove', e => { dokundu = true; uc = nokta(e); son ||= uc; kos(); });
+  addEventListener('pointerdown', e => { son = uc = nokta(e); });
+  document.documentElement.addEventListener('pointerleave', () => { son = uc = null; });
+  const oranla = p => [p[0] / innerWidth, 1 - p[1] / innerHeight], ekranda = p => [p[0] * innerWidth, (1 - p[1]) * innerHeight];
+  function izle(dt) {
+    if (!son || !uc) return;
+    for (let i = 0; i < 2; i++) {
+      const k = 1 - Math.exp(-dt * 6), dx = (uc[0] - son[0]) * k, dy = (uc[1] - son[1]) * k;
+      if (Math.hypot(uc[0] - son[0], uc[1] - son[1]) < 3) return;
+      const n = [son[0] + dx, son[1] + dy];
+      izEkle(son, n); son = n;
+    }
+  }
+
+  // Açılışta tek hareket: É'nin aksanı yönünde bir iz
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const yol = k => {
+    const dik = innerWidth < innerHeight;
+    return dik ? [-.12 + 1.24 * k, .1 + .8 * k + .06 * Math.sin(k * 5)]
+               : [.2 + .62 * k + .03 * Math.sin(k * 6), -.15 + 1.3 * k];
+  };
+  let girisK = 0, girisBas = 0;
+  function giris(t) {
+    if (dokundu || girisK >= 1) return;
+    girisBas ||= t + 500;
+    const x = Math.min(Math.max((t - girisBas) / 2200, 0), 1), k = x * x * (3 - 2 * x);
+    while (girisK < k) { const s = Math.min(k, girisK + .03); izEkle(ekranda(yol(girisK)), ekranda(yol(s))); girisK = s; }
+  }
+
+  let calisiyor = false, once = 0;
+  const yaricap = () => Math.max(38, Math.min(innerWidth * .085, 74));
+  function adim(a, b, g, dt) {
+    gl.useProgram(IZ.p); bagla(0, A.t);
+    gl.uniform1i(IZ.y('t'), 0);
+    gl.uniform2f(IZ.y('a'), ...a); gl.uniform2f(IZ.y('b'), ...b);
+    gl.uniform2f(IZ.y('px'), 1 / A.w, 1 / A.h);
+    gl.uniform1f(IZ.y('r'), yaricap() / innerHeight);
+    gl.uniform1f(IZ.y('g'), g); gl.uniform1f(IZ.y('dt'), dt);
+    gl.uniform1f(IZ.y('oran'), innerWidth / innerHeight); gl.uniform1f(IZ.y('gur'), hassas ? 0 : .001);
+    ciz(B); [A, B] = [B, A];
+  }
+  function boya() {
+    gl.useProgram(ISIK.p);
+    bagla(0, A.t); bagla(1, ad); bagla(2, adb.t);
+    gl.uniform1i(ISIK.y('iz'), 0); gl.uniform1i(ISIK.y('ad'), 1); gl.uniform1i(ISIK.y('adb'), 2);
+    gl.uniform2f(ISIK.y('boy'), cv.width, cv.height); gl.uniform1f(ISIK.y('olcek'), olcek); gl.uniform1f(ISIK.y('guc'), 30 * yaricap() / 74);
+    ciz(null);
+  }
+  function kare(t) {
+    const dt = Math.min((t - once) / 1000, .05); once = t;
+    if (!sakin) giris(t);
+    izle(dt);
+    adim([0, 0], [0, 0], 0, dt);
+    for (const [a, b] of kuyruk.splice(0)) adim(a, b, 1, 0);
+    boya();
+    if (t < uyanik) requestAnimationFrame(kare); else calisiyor = false; // yüzey durulunca pil harcamaz
+  }
+  try { kur(); document.documentElement.classList.add('gl'); kos(); }
+  catch (h) { console.error(h); duzCiz(); addEventListener('resize', duzCiz); return; }
+  document.fonts?.ready.then(() => { yazi(); kos(); });
+  let bekle; addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => { kur(); kos(); }, 120); });
+  cv.addEventListener('webglcontextlost', () => { document.documentElement.classList.remove('gl'); cv.style.display = 'none'; duzCiz(); addEventListener('resize', duzCiz); });
+})();
+</script>
+</body>
+</html>

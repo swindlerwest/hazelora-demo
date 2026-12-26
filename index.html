@@ -57,12 +57,26 @@ body{
 main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 #durum{font-size:clamp(19px,min(2.3vw,4.3svh),46px);line-height:1.25}
 #durum span{display:inline-block}
+/* Sayaç: kremin üstünde tek parça buzlu cam. Dokunuşun izi altından geçer, çevresindeki çizgi dakikayı sayar. */
 .sayac{
-  display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,52vw);margin-top:clamp(6px,1.6svh,18px);
-  font-size:clamp(14px,min(1.25vw,2.3svh),22px);
-  font-variant-numeric:tabular-nums lining-nums;
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,56vw);
+  margin-top:clamp(8px,2svh,24px);padding:clamp(8px,2.1svh,24px) clamp(8px,1.3vw,26px) clamp(9px,2svh,22px);
+  font-size:clamp(13px,min(1.15vw,2.1svh),21px);color:#47434a;
+  border-radius:clamp(24px,5svh,56px);
+  background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.2) 55%,rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  box-shadow:inset 1px 1.5px 1px rgba(255,255,255,.95),inset -1px -1px 1px rgba(84,74,96,.1),0 2px 3px rgba(84,74,96,.07),10px 22px 44px -20px rgba(84,74,96,.26);
 }
-.sayac b{display:block;font-weight:300;font-size:clamp(52px,min(8.4vw,16svh),180px);line-height:.95;letter-spacing:-.035em;margin-bottom:.06em}
+.sayac>span{position:relative}
+.sayac>span+span::before{ /* É'nin aksanıyla aynı eğim */
+  content:"";position:absolute;left:0;top:22%;height:36%;width:1px;background:var(--bej);opacity:.75;transform:rotate(33deg);
+}
+.sayac b{display:flex;justify-content:center;font-weight:300;color:var(--siyah);font-size:clamp(46px,min(8.2vw,15.2svh),176px);line-height:1;margin-bottom:.05em}
+.sayac i{display:grid;width:.565em;height:1em;font-style:normal;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
+.sayac u{grid-area:1/1;text-decoration:none;text-align:center;will-change:transform}
+.sayac svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--bej);stroke-width:2;stroke-linecap:round}
+.sayac path{transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1)}
 .gunler{display:flex;gap:.5em;font-size:clamp(12px,2.6svh,24px);height:1em;margin-top:clamp(12px,3.6svh,40px)}
 .gunler svg{height:100%;width:auto;overflow:visible}
 .gunler path{fill:var(--bej);transition:opacity .8s}
@@ -76,14 +90,15 @@ main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1f
   :root{--yuz:min(88vw,56svh)}
   .sahne{padding:max(2svh,14px) 20px max(8px,env(safe-area-inset-bottom))}
   .logo{width:calc(100vw - var(--yuz)*.6 - 5.5vw)}
-  main{padding:calc(var(--yuz)*.92 - 100vw*.33) 0 12svh}
+  main{padding:calc(var(--yuz)*.92 - 100vw*.33) 0 11svh}
   #durum{font-size:clamp(20px,min(6.2vw,3.4svh),44px)}
-  .sayac{width:100%;font-size:clamp(13px,2svh,22px)}
-  .sayac b{font-size:min(15.4vw,9.4svh)}
+  .sayac{width:calc(100% + 12px);padding:clamp(12px,1.9svh,26px) 6px clamp(12px,1.7svh,24px);font-size:clamp(13px,1.9svh,22px)}
+  .sayac b{font-size:min(14.4vw,9svh)}
+  .sayac>span+span::before{top:26%;height:28%}
   .gunler{font-size:min(4.2vw,2.2svh)}
   .yasal{column-gap:1.3em}
 }
-@media (prefers-reduced-motion:reduce){.gunler path{transition:none}}
+@media (prefers-reduced-motion:reduce){.gunler path,.sayac path{transition:none}}
 </style>
 </head>
 <body>
@@ -98,10 +113,11 @@ main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1f
   <main>
     <p id="durum"><span>Tüm Türkiye için aynı anda,</span> <span>çok yakında…</span></p>
     <p class="sayac" id="sayac" role="timer">
-      <span><b data-b="g">10</b>gün</span>
-      <span><b data-b="s">00</b>saat</span>
-      <span><b data-b="d">00</b>dakika</span>
-      <span><b data-b="n">00</b>saniye</span>
+      <svg aria-hidden="true"><path id="dakika" pathLength="60" stroke-dasharray="60 120"/></svg>
+      <span aria-hidden="true"><b data-b="g"><i></i><i></i></b>gün</span>
+      <span aria-hidden="true"><b data-b="s"><i></i><i></i></b>saat</span>
+      <span aria-hidden="true"><b data-b="d"><i></i><i></i></b>dakika</span>
+      <span aria-hidden="true"><b data-b="n"><i></i><i></i></b>saniye</span>
     </p>
     <div class="gunler" id="gunler" aria-hidden="true"></div>
   </main>
@@ -123,25 +139,42 @@ const TOPLAM_GUN = 10;
 (() => {
   const kutu = document.getElementById('gunler');
   kutu.innerHTML = '<svg viewBox="0 0 78 54"><path d="M0 54 35 0h42.500L25.500 54z"/></svg>'.repeat(TOPLAM_GUN);
-  const b = k => document.querySelector(`[data-b="${k}"]`), iki = n => String(n).padStart(2, '0');
-  let saat;
+  const sayac = document.getElementById('sayac'), cizgi = document.getElementById('dakika');
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  // Değişen rakam aşağı kayar, yenisi üstten gelir; değişmeyen yerinde durur
+  function koy(k, sayi) {
+    [...String(sayi).padStart(2, '0')].forEach((r, n) => {
+      const yer = sayac.querySelector(`[data-b="${k}"]`).children[n], eski = yer.lastElementChild;
+      if (eski && eski.textContent === r) return;
+      const yeni = document.createElement('u'); yeni.textContent = r;
+      if (!eski || sakin.matches || document.hidden) return yer.replaceChildren(yeni);
+      yer.replaceChildren(eski, yeni);
+      const ayar = { duration: 620, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'both' };
+      yeni.animate([{ transform: 'translateY(-105%)', opacity: 0 }, { transform: 'none', opacity: 1 }], ayar);
+      eski.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(105%)', opacity: 0 }], ayar).onfinish = () => eski.remove();
+    });
+  }
+  function cerceve() { // çizgi üst ortadan başlar, saat yönünde döner
+    const w = sayac.clientWidth, h = sayac.clientHeight, c = Math.min(parseFloat(getComputedStyle(sayac).borderTopLeftRadius), h / 2) - 1;
+    if (w) cizgi.setAttribute('d', `M${w / 2} 1H${w - 1 - c}a${c} ${c} 0 0 1 ${c} ${c}V${h - 1 - c}a${c} ${c} 0 0 1 ${-c} ${c}H${1 + c}a${c} ${c} 0 0 1 ${-c} ${-c}V${1 + c}a${c} ${c} 0 0 1 ${c} ${-c}z`);
+  }
+  new ResizeObserver(cerceve).observe(sayac);
   function yaz() {
-    const kalan = Math.max(0, ACILIS - Date.now()), sn = Math.floor(kalan / 1000);
-    b('g').textContent = Math.floor(sn / 86400);
-    b('s').textContent = iki(Math.floor(sn / 3600) % 24);
-    b('d').textContent = iki(Math.floor(sn / 60) % 60);
-    b('n').textContent = iki(sn % 60);
+    const kalan = Math.max(0, ACILIS - Date.now()), sn = Math.ceil(kalan / 1000);
+    const g = Math.floor(sn / 86400), s = Math.floor(sn / 3600) % 24, d = Math.floor(sn / 60) % 60;
+    koy('g', g); koy('s', s); koy('d', d); koy('n', sn % 60);
+    cizgi.style.strokeDashoffset = 60 - (sn % 60 || 60);
+    const okunan = `${g} gün ${s} saat ${d} dakika`;
+    if (sayac.getAttribute('aria-label') !== okunan) sayac.setAttribute('aria-label', okunan);
     const kalanGun = Math.ceil(kalan / 864e5);
     [...kutu.children].forEach((e, i) => e.classList.toggle('gecti', i < TOPLAM_GUN - kalanGun));
     if (!kalan) {
-      clearInterval(saat);
       document.getElementById('durum').textContent = 'Tüm Türkiye için aynı anda, şimdi.';
-      document.getElementById('sayac').hidden = true;
-      document.getElementById('sayac').style.display = 'none';
+      sayac.style.display = 'none';
       dispatchEvent(new Event('resize')); // sayaç kalkınca logo yeni yerine çizilir
-    }
+    } else setTimeout(yaz, kalan % 1000 + 4); // tam saniye başında
   }
-  saat = setInterval(yaz, 1000); yaz();
+  yaz();
 })();
 
 /* ---- Logo: uretim/logo.json ile aynı çizim ---- */

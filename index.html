@@ -72,7 +72,7 @@ main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1f
   content:"";position:absolute;left:0;top:22%;height:36%;width:1px;background:var(--bej);opacity:.75;transform:rotate(33deg);
 }
 .sayac b{display:flex;justify-content:center;font-weight:300;color:var(--siyah);font-size:clamp(46px,min(8.2vw,15.2svh),176px);line-height:1;margin-bottom:.05em}
-.sayac i{display:grid;width:.565em;height:1em;font-style:normal;overflow:hidden;
+.sayac i{display:grid;width:.61em;height:1em;font-style:normal;overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
 .sayac u{grid-area:1/1;text-decoration:none;text-align:center;will-change:transform}
 .sayac svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--bej);stroke-width:2;stroke-linecap:round}
@@ -89,17 +89,19 @@ main{align-self:center;width:100%;display:grid;grid-template-columns:minmax(0,1f
 @media (max-aspect-ratio:1/1){
   :root{--yuz:min(88vw,56svh)}
   .sahne{padding:max(2svh,14px) 20px max(8px,env(safe-area-inset-bottom))}
-  /* Logo iki kulağın arasında: kulağın ortası portre yüksekliğinin %44,2'sinde */
-  .logo{position:absolute;left:50%;top:calc(var(--yuz)*.442);transform:translate(-50%,-50%);width:calc(100vw - var(--yuz)*.62 - 5.5vw)}
+  /* Telefonda tek manken: logo kulaktan sağ kenara uzanır; kulağın ortası portre yüksekliğinin %44,2'sinde */
+  .esmer{display:none}
+  .logo{position:absolute;left:calc(var(--yuz)*.31 + 3vw);top:calc(var(--yuz)*.442);transform:translateY(-50%);width:calc(100vw - var(--yuz)*.31 - 8vw)}
   main{grid-row:2;padding:calc(var(--yuz)*.575 + 21.4vw) 0 11svh}
   .yasal{grid-row:3}
-  #durum{font-size:clamp(20px,min(6.2vw,3.4svh),44px)}
+  #durum{order:1;margin-top:clamp(14px,2.6svh,34px);font-size:min(4.5vw,3.4svh,44px);white-space:nowrap} /* telefonda sayacın altında */
+  .gunler{order:2}
   /* Telefonda çerçeve yok: dakikayı sayan bej çizgi sayacın altında soldan sağa dolar, sonra soldan boşalır */
   .sayac{width:calc(100% + 12px);padding:clamp(12px,1.9svh,26px) 6px clamp(16px,2.4svh,32px);font-size:clamp(13px,1.9svh,22px);
     background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
   .sayac::after{content:"";position:absolute;left:5%;right:5%;bottom:0;height:2px;border-radius:2px;background:var(--bej);opacity:.26}
   .sayac path{stroke-dasharray:60 60}
-  .sayac b{font-size:min(14.4vw,9svh)}
+  .sayac b{font-size:min(13.7vw,8.6svh);font-weight:400}
   .sayac>span+span::before{top:26%;height:28%}
   .gunler{font-size:min(4.2vw,2.2svh)}
   .yasal{column-gap:1.3em}
@@ -265,7 +267,7 @@ function duzCiz() {
   let yuzH = 0;
   function mankende([x, y]) { // ekran noktası, piksel
     const Y = y / yuzH * 1358, sag = x > innerWidth / 2, h = HAT[+sag];
-    if (!yuzH || Y > 1290) return false;
+    if (!yuzH || Y > 1290 || !yuzler[+sag].offsetWidth) return false;
     let i = 0; while (h[i + 2] < Y) i += 2;
     const g = h[i + 1] + (h[i + 3] - h[i + 1]) * Math.max(0, Y - h[i]) / (h[i + 2] - h[i]);
     return (sag ? innerWidth - x : x) / yuzH * 1358 < g;
@@ -279,6 +281,7 @@ function duzCiz() {
   function yuzCiz(ctx, W) { // dokunun mavi kanalı: mankenlerin alanı
     const o = W / innerWidth, k = yuzH * o / 1358;
     yuzH && HAT.forEach((h, n) => {
+      if (!yuzler[n].offsetWidth) return; // telefonda sağdaki manken yok
       ctx.setTransform(n ? -k : k, 0, 0, k, n ? W : 0, 0);
       const d = ctx.createLinearGradient(0, 1240, 0, 1350); d.addColorStop(0, '#00f'); d.addColorStop(1, '#000');
       ctx.fillStyle = d; ctx.beginPath(); ctx.moveTo(-9, 0);
